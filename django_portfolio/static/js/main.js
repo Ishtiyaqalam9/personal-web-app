@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.body.classList.toggle("overflow-hidden", open);
     toggle?.setAttribute("aria-expanded", String(open));
     toggle?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    drawer.setAttribute("aria-hidden", String(!open));
     iconOpen?.classList.toggle("hidden", open);
     iconClose?.classList.toggle("hidden", !open);
   };
@@ -29,6 +30,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     window.addEventListener("resize", () => {
       if (window.innerWidth >= 1024) setMenu(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") setMenu(false);
     });
   }
 
