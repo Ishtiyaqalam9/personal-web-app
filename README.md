@@ -9,7 +9,6 @@ https://ishtiyaq.vercel.app/
 ## Project structure
 
 - `django_portfolio/` contains the Django project, portfolio app, templates, static files and deployment configuration.
-- `.github/workflows/` contains repository automation.
 
 ## Run locally
 
