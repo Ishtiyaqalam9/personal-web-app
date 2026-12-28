@@ -5,7 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio of Ishtiyaq Alam — CSE student, competitive programmer and Django developer. Projects, achievements, reviews and more.">
   <meta name="theme-color" content="#020617">
+  <meta property="og:title" content="Ishtiyaq Alam | Django Developer">
+  <meta property="og:description" content="Computer Science student building practical web applications with Django and solving algorithmic problems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ishtiyaq.vercel.app/">
+  <link rel="canonical" href="https://ishtiyaq.vercel.app/">
+  <link rel="icon" href="{% static 'images/favicon.svg' %}" type="image/svg+xml">
   <title>{% block title %}Ishtiyaq Alam | Portfolio{% endblock %}</title>
+
+  <script>document.documentElement.classList.add("js-enabled");</script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,6 +23,7 @@
   <link rel="stylesheet" href="{% static 'css/custom.css' %}">
 </head>
 <body class="relative min-h-screen overflow-x-hidden bg-slate-950 font-sans text-slate-300 selection:bg-violet-500/30 selection:text-white">
+  <a class="skip-link" href="#top">Skip to main content</a>
 
   <!-- ambient background -->
   <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
@@ -65,7 +74,7 @@
   <div id="nav-backdrop" class="pointer-events-none fixed inset-0 z-40 bg-slate-950/75 opacity-0 backdrop-blur-sm transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
 
   <!-- Menu that slides in from the right on phones -->
-  <aside id="nav-links" class="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] translate-x-full flex-col overflow-y-auto border-l border-white/10 bg-slate-900/95 p-5 shadow-2xl backdrop-blur-xl transition-transform duration-300 ease-out lg:hidden" aria-label="Mobile navigation">
+  <aside id="nav-links" class="fixed inset-y-0 right-0 z-50 flex w-[min(20rem,85vw)] translate-x-full flex-col overflow-y-auto border-l border-white/10 bg-slate-900/95 p-5 shadow-2xl backdrop-blur-xl transition-transform duration-300 ease-out lg:hidden" aria-label="Mobile navigation" aria-hidden="true">
     <div class="flex items-center justify-between">
       <span class="text-lg font-extrabold text-white">Menu</span>
       <button id="nav-close" type="button" class="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-300" aria-label="Close menu">
@@ -85,7 +94,7 @@
     <p class="mt-auto pt-10 text-xs text-slate-500">Ishtiyaq Alam · Portfolio</p>
   </aside>
 
-  <main id="top" class="pt-20">
+  <main id="top" class="pt-20" tabindex="-1">
     {% block content %}{% endblock %}
   </main>
 
