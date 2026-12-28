@@ -3,6 +3,21 @@
 /* Keep the closed slide-in menu from making the page wider than the device. */
 html { overflow-x: hidden; }
 
+.skip-link {
+  position: fixed;
+  left: 0.75rem;
+  top: 0.75rem;
+  z-index: 100;
+  border-radius: 0.5rem;
+  background: #7c3aed;
+  color: #fff;
+  padding: 0.6rem 0.9rem;
+  transform: translateY(-150%);
+  transition: transform 0.2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+a:focus-visible, button:focus-visible { outline: 3px solid #a78bfa; outline-offset: 3px; }
+
 .grid-lines {
   background-image:
     linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
@@ -207,7 +222,8 @@ html { overflow-x: hidden; }
 .typing-cursor { animation: blink 1s steps(2, start) infinite; color: #a78bfa; }
 @keyframes blink { to { visibility: hidden; } }
 
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.7s ease; }
+.js-enabled .reveal { opacity: 0; transform: translateY(22px); }
 .reveal.is-visible { opacity: 1; transform: none; }
 
 .toast { animation: toast-in 0.35s ease both; }
