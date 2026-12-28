@@ -18,6 +18,9 @@ The original static GitHub Pages site in the repo root is untouched.
   - Feedback/reviews with one-click approval
 - Moderated feedback form with spam honeypot
 - Responsive Tailwind UI, dark theme, animated hero, scroll reveals
+- SEO metadata, canonical URL, favicon and keyboard-friendly navigation
+- Animation fallback keeps the content visible when JavaScript is unavailable
+- Public contact section shows email and general location without exposing a phone number or full address
 - Local development: SQLite + local uploads (zero config)
 - Vercel: Postgres via `DATABASE_URL`, uploads via Cloudinary via `CLOUDINARY_URL`
 
