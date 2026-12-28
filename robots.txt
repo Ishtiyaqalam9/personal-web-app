@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://ishtiyaqalam9.github.io/sitemap.xml
