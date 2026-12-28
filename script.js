@@ -16,6 +16,7 @@ document.addEventListener("DOMContentLoaded", () => {
       description: "UniCore is a Django-based University Management System designed to demonstrate how multiple databases can be integrated into a single web application. It uses MySQL, PostgreSQL, MongoDB, and SQLite to manage different types of data. It also provides role-based portals for students, teachers, and administrators to manage university activities efficiently.",
       technologies: ["Django", "MySQL", "PostgreSQL", "MongoDB", "SQLite"],
       liveUrl: "https://youtu.be/HtWH4Gy5gVw?si=rXa_HpNsO68ev8U8",
+      liveLabel: "Demo Video",
       sourceUrl: ""
     },
     {
@@ -33,7 +34,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (projectsGrid) {
     projectsGrid.innerHTML = projects.map((project, index) => {
       const liveLink = project.liveUrl
-        ? `<a href="${project.liveUrl}" target="_blank" rel="noreferrer">Live Project <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
+        ? `<a href="${project.liveUrl}" target="_blank" rel="noreferrer">${project.liveLabel || "Live Project"} <i class="fa-solid fa-arrow-up-right-from-square"></i></a>`
         : "";
       const sourceLink = project.sourceUrl
         ? `<a href="${project.sourceUrl}" target="_blank" rel="noreferrer">Source Code <i class="fa-brands fa-github"></i></a>`
