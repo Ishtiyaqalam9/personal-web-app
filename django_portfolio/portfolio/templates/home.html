@@ -4,17 +4,17 @@
 {% block content %}
 
 <!-- ================= HERO ================= -->
-<section class="mx-auto max-w-7xl px-5 pb-16 pt-6 sm:pt-10 lg:px-8 lg:pb-24 lg:pt-20">
-  <div class="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+<section class="hero-shell mx-auto max-w-7xl px-5 pb-16 pt-8 sm:pt-12 lg:px-8 lg:pb-28 lg:pt-24">
+  <div class="hero-grid grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
     <div class="reveal order-2 lg:order-1">
-      <span class="chip"><span class="mr-2 inline-block h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span> Open to work &amp; collaboration</span>
+      <div class="hero-kicker"><span class="hero-kicker-dot"></span><span>Available for meaningful work</span><span class="hero-kicker-line"></span><span class="font-mono text-[10px] text-emerald-300/80">2026</span></div>
 
-      <h1 class="mt-7 text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl">
-        Hi, I'm {{ profile.name|default:"Ishtiyaq Alam" }}.<br>
-        I turn ideas into <span class="gradient-text">working software.</span>
+      <p class="hero-eyebrow mt-7">CSE student · competitive programmer · Django developer</p>
+      <h1 class="hero-title mt-4 text-4xl font-extrabold leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-7xl">
+        Building useful<br><span class="gradient-text">digital products.</span>
       </h1>
 
-      <p class="mt-5 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
         {{ profile.tagline|default:"I build practical web applications and solve problems with code." }}
       </p>
 
@@ -42,31 +42,34 @@
       </div>
     </div>
 
-    <div class="reveal relative order-1 mx-auto w-full max-w-md lg:order-2 lg:max-w-none">
-      <div class="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-violet-500/20 via-transparent to-emerald-400/10 blur-2xl"></div>
-      <div class="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-slate-800/80 to-slate-900/90 p-3 shadow-2xl shadow-black/40">
-        <div class="overflow-hidden rounded-[1.5rem] bg-slate-800">
+    <div class="hero-visual relative order-1 mx-auto w-full max-w-md lg:order-2 lg:max-w-none">
+      <div class="hero-orbit hero-orbit-one"></div><div class="hero-orbit hero-orbit-two"></div>
+      <div class="hero-portrait-card relative overflow-hidden rounded-[2rem] border border-white/10 p-3 shadow-2xl shadow-black/40">
+        <div class="hero-card-glow"></div>
+        <div class="relative overflow-hidden rounded-[1.5rem] bg-slate-800">
           {% if profile.profile_image %}
-            <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="h-72 w-full object-cover object-top sm:h-[32rem]">
+            <img src="{{ profile.profile_image.url }}" alt="{{ profile.name }}" class="h-44 w-full object-cover object-top sm:h-[32rem]">
           {% else %}
-            <img src="{% static 'images/profile.jpg' %}" alt="{{ profile.name }}" class="h-72 w-full object-cover object-top sm:h-[32rem]">
+            <img src="{% static 'images/profile.jpg' %}" alt="{{ profile.name }}" class="h-44 w-full object-cover object-top sm:h-[32rem]">
           {% endif %}
         </div>
-        <div class="flex items-center justify-between px-4 py-4">
+        <div class="relative flex items-center justify-between px-4 py-4">
           <div>
             <p class="text-sm font-semibold text-white">{{ profile.name|default:"Ishtiyaq Alam" }}</p>
             <p class="text-xs text-slate-400">{{ profile.headline|default:"Developer" }}</p>
           </div>
-          <span class="rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">Open to work</span>
+          <span class="status-pill"><span></span> Open to work</span>
         </div>
       </div>
 
-      <div class="absolute -bottom-6 -left-3 w-40 rounded-2xl border border-white/10 bg-slate-900/90 p-4 shadow-xl backdrop-blur sm:-left-8">
-        <p class="font-mono text-2xl font-bold text-white" data-count="{{ profile.problems_solved|default:0 }}">0</p>
+      <div class="floating-stat floating-stat-left absolute -bottom-6 -left-3 w-40 rounded-2xl p-4 shadow-xl sm:-left-8">
+        <span class="floating-stat-icon"><i class="fa-solid fa-bolt"></i></span>
+        <p class="font-mono text-2xl font-bold text-white" data-count="{{ profile.problems_solved|default:400 }}">0</p>
         <p class="mt-1 text-[11px] text-slate-400">Problems solved</p>
       </div>
-      <div class="absolute -right-2 -top-5 w-36 rounded-2xl border border-white/10 bg-slate-900/90 p-4 shadow-xl backdrop-blur sm:-right-6">
-        <p class="font-mono text-2xl font-bold text-white" data-count="{{ profile.technologies_count|default:0 }}">0</p>
+      <div class="floating-stat floating-stat-right absolute -right-2 -top-5 w-36 rounded-2xl p-4 shadow-xl sm:-right-6">
+        <span class="floating-stat-icon"><i class="fa-solid fa-layer-group"></i></span>
+        <p class="font-mono text-2xl font-bold text-white" data-count="{{ profile.technologies_count|default:10 }}">0</p>
         <p class="mt-1 text-[11px] text-slate-400">Technologies</p>
       </div>
     </div>
@@ -79,6 +82,7 @@
     <div class="section-heading"><span class="section-number">01</span><h2 class="section-title">About me</h2><span class="section-rule"></span></div>
     <div class="mt-10 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
       <div class="glass-card p-7 sm:p-9">
+        <p class="about-lead">I turn complex ideas into calm, practical software experiences.</p>
         <div class="space-y-5 text-[15px] leading-8 text-slate-400">
           {% for paragraph in profile.about_paragraphs %}
             <p>{{ paragraph }}</p>
@@ -103,17 +107,21 @@
 <section id="projects" class="section-shell">
   <div class="reveal">
     <div class="section-heading"><span class="section-number">02</span><h2 class="section-title">Live projects</h2><span class="section-rule"></span></div>
-    <p class="mt-4 text-slate-500">Things I've designed, built and shipped.</p>
+    <p class="mt-4 max-w-2xl text-slate-500">Selected work where thoughtful interfaces meet reliable backend systems.</p>
 
     <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {% for project in projects %}
-        <article class="project-card reveal">
+        <article class="project-card {% if forloop.first %}project-card-featured{% endif %} reveal">
+          {% if forloop.first %}<div class="project-featured-label"><i class="fa-solid fa-sparkles"></i> Featured build</div>{% endif %}
           {% if project.image %}
-            <div class="mb-5 overflow-hidden rounded-xl"><img src="{{ project.image.url }}" alt="{{ project.title }}" class="h-40 w-full object-cover transition duration-500 hover:scale-105"></div>
+            <div class="project-media mb-5 overflow-hidden rounded-xl"><img src="{{ project.image.url }}" alt="{{ project.title }}" class="h-44 w-full object-cover transition duration-500 hover:scale-105"></div>
+          {% else %}
+            <div class="project-media project-media-empty mb-5 grid h-32 place-items-center rounded-xl"><i class="fa-solid fa-code text-3xl"></i></div>
           {% endif %}
           <div class="flex items-center justify-between gap-3">
+            <span class="project-index">0{{ forloop.counter }}</span>
             <span class="text-[11px] font-semibold uppercase tracking-[0.18em] text-violet-300">{{ project.category }}</span>
-            <i class="fa-solid fa-code text-slate-600"></i>
+            <i class="fa-solid fa-arrow-up-right-from-square text-slate-600"></i>
           </div>
           <h3 class="mt-3 text-xl font-bold text-white">{{ project.title }}</h3>
           <p class="mt-3 text-sm leading-7 text-slate-400">{{ project.description }}</p>
