@@ -40,9 +40,9 @@ class Profile(TimeStampedModel):
     codeforces = models.URLField(blank=True)
     leetcode = models.URLField(blank=True)
 
-    problems_solved = models.PositiveIntegerField(default=0)
-    technologies_count = models.PositiveIntegerField(default=0)
-    competitions_count = models.PositiveIntegerField(default=0)
+    problems_solved = models.PositiveIntegerField(default=400)
+    technologies_count = models.PositiveIntegerField(default=10)
+    competitions_count = models.PositiveIntegerField(default=3)
 
     class Meta:
         verbose_name = "Profile"
@@ -72,9 +72,9 @@ class Profile(TimeStampedModel):
     @property
     def stats(self):
         return [
-            (self.problems_solved, "Problems Solved"),
-            (self.technologies_count, "Technologies"),
-            (self.competitions_count, "Competitions"),
+            (self.problems_solved or 400, "Problems Solved"),
+            (self.technologies_count or 10, "Technologies"),
+            (self.competitions_count or 3, "Competitions"),
         ]
 
 
