@@ -35,6 +35,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #a78bfa; outline-offs
 
 .hero-shell { position: relative; }
 .hero-grid { min-height: min(720px, calc(100vh - 5rem)); }
+.hero-grid { grid-template-columns: minmax(0, 1fr); }
+.hero-visual { min-width: 0; }
+.hero-portrait-card img { display: block; width: 100%; }
 .hero-kicker {
   display: inline-flex;
   align-items: center;
@@ -100,6 +103,9 @@ a:focus-visible, button:focus-visible { outline: 3px solid #a78bfa; outline-offs
   scroll-margin-top: 6rem;
 }
 @media (min-width: 1024px) {
+  .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(360px, 0.92fr); }
+  .hero-visual { width: 100%; max-width: 28rem; justify-self: end; }
+  .hero-portrait-card img { height: 26rem; object-fit: cover; object-position: center 18%; }
   .section-shell { padding-inline: 2rem; padding-block: 6rem; }
 }
 
@@ -222,6 +228,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid #a78bfa; outline-offs
 
 @media (max-width: 640px) {
   .hero-grid { min-height: auto; }
+  .hero-visual { order: -1; }
+  .hero-portrait-card img { height: 11rem; object-fit: cover; object-position: center 30%; }
   .hero-title { font-size: clamp(2.55rem, 13vw, 4rem); }
   .hero-orbit-one { inset: -4% -12% 25% 18%; }
   .hero-orbit-two { inset: 22% 14% -6% -16%; }
