@@ -233,8 +233,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid #a78bfa; outline-offs
   .hero-title { font-size: clamp(2.55rem, 13vw, 4rem); }
   .hero-orbit-one { inset: -4% -12% 25% 18%; }
   .hero-orbit-two { inset: 22% 14% -6% -16%; }
-  .floating-stat { transform: scale(.9); transform-origin: bottom left; }
-  .floating-stat-right { transform-origin: top right; }
+  .floating-stat { width: 7.2rem; padding: .65rem; transform: scale(.72); transform-origin: bottom left; }
+  .floating-stat .floating-stat-icon { width: 1.35rem; height: 1.35rem; margin-bottom: .25rem; font-size: .6rem; }
+  .floating-stat p.font-mono { font-size: 1.1rem; line-height: 1.2; }
+  .floating-stat p.mt-1 { margin-top: .15rem; font-size: .58rem; line-height: 1.2; }
+  .floating-stat-left { left: -.15rem; bottom: -1rem; }
+  .floating-stat-right { right: -.15rem; top: -.15rem; transform-origin: top right; }
   .project-card { padding: .9rem .9rem 1.15rem; }
 }
 
